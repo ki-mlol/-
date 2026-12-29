@@ -1,24 +1,166 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>โป๊กเกอร์วงเพื่อน</title>
-<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>โป๊กเกอร์วงเพื่อน</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=VT323&display=swap">
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<h2>🃏 โป๊กเกอร์วงเพื่อน</h2>
+
+<h2>โป๊กเกอร์วงเพื่อน</h2>
+
+<!-- LOBBY -->
 <div id="lobby">
   <input id="name" placeholder="ชื่อของคุณ" maxlength="12">
   <input id="code" placeholder="รหัสห้อง" maxlength="5">
-  <div><button onclick="create()">สร้างห้อง</button><button onclick="join()">เข้าห้อง</button></div>
+
+  <div>
+    <button onclick="create()">สร้างห้อง</button>
+    <button onclick="join()">เข้าห้อง</button>
+  </div>
 </div>
+
+<!-- ADMIN ACCESS -->
+<div id="adminAccess" hidden>
+  <button type="button" onclick="toggleAdminLogin()">
+    🔐 Admin
+  </button>
+</div>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" hidden>
+  <input
+    id="adminCode"
+    type="password"
+    placeholder="รหัส Admin"
+    autocomplete="off"
+  >
+
+  <button type="button" onclick="adminLogin()">
+    เข้าสู่ระบบ
+  </button>
+
+  <button type="button" onclick="toggleAdminLogin()">
+    ปิด
+  </button>
+</section>
+
+<!-- SECRET ADMIN PANEL -->
+<section id="adminPanel" hidden>
+
+  <div class="admin-head">
+    <strong>⚙ SECRET ADMIN / DEBUG</strong>
+
+    <button type="button" onclick="adminLogout()">
+      ออกจากระบบ
+    </button>
+  </div>
+
+  <p class="admin-note">
+    เครื่องมือผู้ดูแลห้อง
+  </p>
+
+  <!-- CARD DEBUG -->
+  <label class="admin-toggle">
+    <input
+      id="adminReveal"
+      type="checkbox"
+      onchange="adminSetReveal(this.checked)"
+    >
+    เปิดไพ่ทุกคน (DEBUG)
+  </label>
+
+  <!-- PLAYER CONTROL -->
+  <div class="admin-controls">
+
+    <select id="adminPlayer"></select>
+
+    <input
+      id="adminName"
+      maxlength="12"
+      placeholder="ชื่อใหม่"
+    >
+
+    <button type="button" onclick="adminRename()">
+      เปลี่ยนชื่อ
+    </button>
+
+    <input
+      id="adminChips"
+      type="number"
+      min="0"
+      placeholder="จำนวนชิปใหม่"
+    >
+
+    <button type="button" onclick="adminSetChips()">
+      ตั้งค่าชิป
+    </button>
+
+  </div>
+
+  <p id="adminStatus" aria-live="polite"></p>
+
+</section>
+
+<!-- GAME -->
 <div id="game" hidden>
-  <div id="info"></div><div id="seats"></div><div class="table" id="board"></div><div id="me"></div><div id="ctrl"></div>
+
+  <aside id="info"></aside>
+
+  <main>
+    <div id="jokers"></div>
+    <div id="seats"></div>
+    <div id="log"></div>
+    <div id="board"></div>
+    <div id="res"></div>
+    <div id="hand"></div>
+    <div id="ctrl"></div>
+    <div id="shop"></div>
+  </main>
+
 </div>
+
+<!-- MUSIC -->
+<details id="music">
+
+  <summary>🎵 เปิดเพลง</summary>
+
+  <input
+    id="song"
+    placeholder="ลิงก์ไฟล์เพลง (.mp3) / YouTube / Spotify"
+  >
+
+  <button onclick="playSong()">เล่น</button>
+
+  <label>
+    หรือเลือกไฟล์ในเครื่อง
+    <input
+      type="file"
+      accept="audio/*"
+      onchange="playFile(this.files[0])"
+    >
+  </label>
+
+  <div id="list"></div>
+
+  <audio id="audio" controls loop hidden></audio>
+
+  <div id="yt"></div>
+
+</details>
+
 <p id="msg"></p>
+
+<!-- GAME SCRIPT -->
 <script src="script.js"></script>
+
 </body>
 </html>
