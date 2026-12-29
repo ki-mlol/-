@@ -1,10 +1,25 @@
-body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#14513f;color:#fff;max-width:640px;margin:auto}
-input,select,button{font:inherit;padding:10px;border-radius:8px;border:0;margin:4px 2px}
-button{background:#f2c14e;color:#222;font-weight:600;cursor:pointer}
-input[type=number]{width:90px}
-.seat{background:#0d3a2d;border-radius:10px;padding:8px 10px;margin:6px 0;border:2px solid transparent}
-.turn{border-color:#f2c14e}.out{opacity:.5}
-.card{display:inline-block;background:#fff;color:#111;border-radius:6px;padding:8px 0;width:40px;text-align:center;margin:2px;font-weight:700;font-size:18px}
-.red{color:#c9252d}
-#board{min-height:50px;text-align:center}
-#msg{color:#f2c14e;min-height:1.4em}
+*{box-sizing:border-box}
+body{margin:auto;max-width:640px;min-height:100vh;padding:12px 12px 24px;font-family:'Mitr',system-ui,sans-serif;background:#1d2250;color:#fff;text-align:center}
+h2{margin:8px 0;font-size:28px;color:#ffd23f}
+[hidden]{display:none!important}
+input,select,button{font:inherit;padding:11px 16px;border-radius:14px;border:0;margin:4px}
+button{background:#ffd23f;color:#222;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #b88f00}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b88f00}
+button.fold{background:#ff6b6b;box-shadow:0 4px 0 #b33a3a}
+button.call{background:#5ee08a;box-shadow:0 4px 0 #2a9a52}
+#lobby{margin-top:32px}
+#lobby input{width:80%;text-align:center}
+#seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.seat{background:#2e356f;border-radius:16px;padding:8px;border:3px solid transparent}
+.turn{border-color:#ffd23f;box-shadow:0 0 14px #ffd23f}
+.out{opacity:.4}
+.table{background:#14805a;border:10px solid #8a5630;border-radius:80px;padding:14px 6px}
+.pot{font-size:22px;color:#ffd23f}
+.card{display:inline-flex;flex-direction:column;justify-content:center;width:34px;height:48px;margin:2px;background:#fff;color:#1b1b1b;border-radius:7px;font-weight:700;font-size:15px;line-height:1.1;vertical-align:middle}
+.big .card{width:52px;height:74px;font-size:24px}
+.red{color:#d62839}
+.back{background:repeating-linear-gradient(45deg,#d62839 0 5px,#fff 5px 7px)}
+.empty{background:#0f6646}
+#ctrl{margin-top:8px}
+#amt{width:100px}
+#msg{color:#ffd23f}
