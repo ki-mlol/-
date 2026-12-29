@@ -180,7 +180,7 @@ function sync(){
 }
 
 /* ---------- หน้าจอ ---------- */
-const card=c=>c?`<span class="card ${c.s===1||c.s===2?'red':''}">${({11:'J',12:'Q',13:'K',14:'A'})[c.r]||c.r}${'♠♥♦♣'[c.s]}</span>`:'<span class="card">?</span>';
+const card=c=>c?`<span class="card ${c.s===1||c.s===2?'red':''}">${({11:'J',12:'Q',13:'K',14:'A'})[c.r]||c.r}<br>${'♠♥♦♣'[c.s]}</span>`:'<span class="card back"></span>';
 function send(a){
   const amt=$('amt')?.value;
   if(isHost)act(G.players.find(p=>!p.conn),a,amt);else hostConn.send({t:'act',a,amt});
@@ -189,16 +189,19 @@ function copy(){
   const url=location.origin+location.pathname+'?room='+room;
   navigator.clipboard.writeText(url).then(()=>say('คัดลอกลิงก์แล้ว'),()=>say(url));
 }
+function seat(p,v,mine){
+  return `<div class="seat ${mine?'big':''} ${p.id===v.turn?'turn':''} ${p.folded&&v.live||p.off?'out':''}"><b>${esc(p.name)}</b>${p.id===v.dealer?' 👑':''}<br>🪙 ${p.chips}${p.bet?' · ลง '+p.bet:''}${p.allin?' 🔥ออลอิน':''}${p.off?' 📴':''}<br>${p.cards.map(card).join('')}</div>`;
+}
 function render(){
   const v=view,me=v.players.find(p=>p.id===myId);
-  $('info').innerHTML=`ห้อง <b>${esc(room)}</b> <button onclick="copy()">คัดลอกลิงก์เชิญ</button><p>กองกลาง <b>${v.pot}</b><br>${esc(v.log)}</p>`;
-  $('board').innerHTML=v.board.map(card).join('');
-  $('seats').innerHTML=v.players.map(p=>`<div class="seat ${p.id===v.turn?'turn':''} ${p.folded&&v.live||p.off?'out':''}">
-    <b>${esc(p.name)}</b>${p.id===myId?' (คุณ)':''}${p.id===v.dealer?' 🅓 เจ้ามือ':''} | ชิป ${p.chips}${p.bet?' | ลง '+p.bet:''}${p.allin?' | ออลอิน':''}${p.off?' | หลุด':''}<br>${p.cards.map(card).join('')}</div>`).join('');
+  $('info').innerHTML=`ห้อง <b>${esc(room)}</b> <button onclick="copy()">📨 ชวนเพื่อน</button>`;
+  $('seats').innerHTML=v.players.filter(p=>p.id!==myId).map(p=>seat(p,v)).join('');
+  $('board').innerHTML=`<div class="pot">🪙 กองกลาง ${v.pot}</div><div class="big">${[0,1,2,3,4].map(i=>v.board[i]?card(v.board[i]):'<span class="card empty"></span>').join('')}</div><div>${esc(v.log)}</div>`;
+  $('me').innerHTML=seat(me,v,true);
   let h='';
   if(v.live&&v.turn===myId){
     const need=Math.min(v.cur-me.bet,me.chips),max=me.bet+me.chips,min=Math.min(v.cur+v.minR,max);
-    h=`<button onclick="send('fold')">หมอบ</button><button onclick="send('call')">${need?'คอล '+need:'เช็ก'}</button>`;
+    h=`<div>⭐ ตาคุณแล้ว!</div><button class="fold" onclick="send('fold')">หมอบ</button><button class="call" onclick="send('call')">${need?'คอล '+need:'เช็ก'}</button>`;
     if(!me.acted&&max>v.cur)h+=`<input id="amt" type="number" value="${min}" min="${min}" max="${max}"><button onclick="send('raise')">เรซเป็น</button><button onclick="$('amt').value=${max};send('raise')">ออลอิน</button>`;
   }else if(!v.live&&isHost){
     const ok=v.players.filter(p=>p.chips&&!p.off);
