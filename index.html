@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>โป๊กเกอร์วงเพื่อน</title>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>โป๊กเกอร์วงเพื่อน</h2>
+<div id="lobby">
+  <input id="name" placeholder="ชื่อของคุณ" maxlength="12">
+  <input id="code" placeholder="รหัสห้อง" maxlength="5">
+  <div><button onclick="create()">สร้างห้อง</button><button onclick="join()">เข้าห้อง</button></div>
+</div>
+<div id="game" hidden>
+  <div id="info"></div><div id="board"></div><div id="seats"></div><div id="ctrl"></div>
+</div>
+<p id="msg"></p>
+<script src="script.js"></script>
+</body>
+</html>

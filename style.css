@@ -1,0 +1,10 @@
+body{margin:0;padding:12px;font-family:system-ui,sans-serif;background:#14513f;color:#fff;max-width:640px;margin:auto}
+input,select,button{font:inherit;padding:10px;border-radius:8px;border:0;margin:4px 2px}
+button{background:#f2c14e;color:#222;font-weight:600;cursor:pointer}
+input[type=number]{width:90px}
+.seat{background:#0d3a2d;border-radius:10px;padding:8px 10px;margin:6px 0;border:2px solid transparent}
+.turn{border-color:#f2c14e}.out{opacity:.5}
+.card{display:inline-block;background:#fff;color:#111;border-radius:6px;padding:8px 0;width:40px;text-align:center;margin:2px;font-weight:700;font-size:18px}
+.red{color:#c9252d}
+#board{min-height:50px;text-align:center}
+#msg{color:#f2c14e;min-height:1.4em}
